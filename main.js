@@ -1,15 +1,29 @@
 import axios from "axios";
 import {renderCards} from "./ui.js";
 
+const errorHandlerMsg = document.getElementById("errorHandlerMsg")
+const refreshBtn = document.getElementById("refreshBtn")
+
+export let plants = []
 export async function getData() {
     const url = "plants.json"
     try {
         const response = await axios.get(url)
-        await renderCards(response.data.plants)
-        console.log(response.data.plants)
+        plants = response.data.plants
+        await renderCards(plants)
     } catch (e) {
-        console.log(e)
+        errorHandler(e)
     }
 }
+
+export function errorHandler(error) {
+    errorHandlerMsg.style.display = "block"
+    refreshBtn.style.display = "block"
+    console.log(error.message)
+}
+
+refreshBtn.addEventListener("click", async () => {
+    await getData();
+})
 
 await getData()
