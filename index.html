@@ -9,72 +9,17 @@
     <link rel="stylesheet" href="index.css">
 </head>
 <body>
-<nav class="navbar navbar-expand-lg navbar-dark">
-    <div class="container">
-        <a class="navbar-brand fw-bold" href="#">
-            🌿 FloraDesk
-        </a>
-        <button class="navbar-toggler" type="button"
-                data-bs-toggle="collapse"
-                data-bs-target="#navbarMenu">
-            <span class="navbar-toggler-icon"></span>
-        </button>
-
-        <div class="collapse navbar-collapse" id="navbarMenu">
-            <ul class="navbar-nav ms-auto">
-                <li class="nav-item">
-                    <a class="nav-link" href="#dashboard">Tableau de bord</a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link" href="#weather">Météo</a>
-                </li>
-
-                <li class="nav-item">
-                    <a class="nav-link" href="#inventory">Inventaire</a>
-                </li>
-            </ul>
-        </div>
-    </div>
-</nav>
 <main class="container main-container">
-    <section id="dashboard">
-        <h2 class="section-title">Tableau de bord</h2>
-        <div class="row g-3">
-            <div class="col-md-6 col-lg-3">
-                <div class="stat-card">
-                    <p>Références en stock</p>
-                    <h3>12</h3>
-                </div>
-            </div>
-            <div class="col-md-6 col-lg-3">
-                <div class="stat-card">
-                    <p>Unités en stock</p>
-                    <h3 id="totalPlants">168</h3>
-                </div>
-            </div>
-            <div class="col-md-6 col-lg-3">
-                <div class="stat-card">
-                    <p>Valeur de l'inventaire</p>
-                    <h3>
-                        <span id="inventoryValue">15 425</span> DH
-                    </h3>
-                </div>
-            </div>
-            <div class="col-md-6 col-lg-3">
-                <div class="stat-card">
-                    <p>En stock critique (≤ 5)</p>
-                    <h3 class="critical-number" id="attentionCount">4</h3>
-                </div>
-            </div>
-        </div>
-    </section>
+    <header>
+        <h1>FloraDesk</h1>
+    </header>
     <section id="weather" class="weather-section">
         <div class="weather-header">
             <h2>Météo de la pépinière</h2>
             <div class="city-form">
                 <label for="cityInput">Ville</label>
                 <div class="d-flex gap-2">
-                    <input type="text" class="form-control" id="cityInput" list="cities" value="Berkane"
+                    <input type="text" class="form-control" id="cityInput" list="cities"
                            placeholder="Choisissez une ville">
                     <datalist id="cities">
                         <option value="Berkane">
@@ -126,10 +71,36 @@
                     </div>
                 </div>
             </div>
-            <div class="care-advice">
-                <strong>Conseil d'entretien :</strong>
-                Conditions favorables : arrosage habituel,
-                de préférence le matin.
+        </div>
+    </section>
+    <section id="dashboard">
+        <h2 class="section-title">Tableau de bord</h2>
+        <div class="row g-3">
+            <div class="col-md-6 col-lg-3">
+                <div class="stat-card">
+                    <p>Références en stock</p>
+                    <h3>12</h3>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3">
+                <div class="stat-card">
+                    <p>Unités en stock</p>
+                    <h3 id="totalPlants">168</h3>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3">
+                <div class="stat-card">
+                    <p>Valeur de l'inventaire</p>
+                    <h3>
+                        <span id="inventoryValue">15 425</span> DH
+                    </h3>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3">
+                <div class="stat-card">
+                    <p>En stock critique (≤ 5)</p>
+                    <h3 class="critical-number" id="attentionCount">4</h3>
+                </div>
             </div>
         </div>
     </section>
@@ -172,31 +143,25 @@
                 </select>
             </div>
         </div>
-        <div class="inventory-info">
-                <span>
-                    <strong id="resultCount">12 plantes</strong>
-                    affichées
-                </span>
-        </div>
-        <div class="row g-3" id="plantGrid"></div>
+        <div class="row g-4" id="plantGrid"></div>
         <div class="empty-state d-none" id="emptyState">
             <h4>Aucune plante trouvée</h4>
             <p>Essayez une autre recherche.</p>
         </div>
     </section>
-
 </main>
-<div class="modal fade" id="plantModal" tabindex="-1">
+<div class="addCardModal" id="plantModal" tabindex="-1">
     <div class="modal-dialog modal-dialog-centered">
         <div class="modal-content">
             <form id="plantForm">
                 <div class="modal-header">
-                    <h5 class="modal-title" id="plantModalTitle">
-                        Ajouter une plante
-                    </h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal">
-                        close
-                    </button>
+                    <div>
+                        <h5 class="modal-title" id="plantModalTitle">
+                            Ajouter une plante
+                        </h5>
+                        <small>Remplissez les informations de votre plante</small>
+                    </div>
+                    <button type="button" id="closeBtn" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
                 <div class="modal-body">
                     <input type="hidden" id="plantId">
@@ -204,13 +169,13 @@
                         <label for="plantName" class="form-label">
                             Nom de la plante
                         </label>
-                        <input type="text" class="form-control" id="plantName" required>
+                        <input type="text" class="form-control" id="plantName" placeholder="Ex : Monstera Deliciosa" required>
                     </div>
                     <div class="mb-3">
                         <label for="plantScientifiqueName" class="form-label">
-                            Nom de la plante
+                            Nom scientifique
                         </label>
-                        <input type="text" class="form-control" id="plantScientifiqueName" required>
+                        <input type="text" class="form-control" id="plantScientifiqueName" placeholder="Ex : Monstera deliciosa" required>
                     </div>
                     <div class="mb-3">
                         <label for="plantCategory" class="form-label">
@@ -229,45 +194,38 @@
                         <label for="plantExposition" class="form-label">
                             Exposition
                         </label>
-                        <input type="number" class="form-control" id="plantExposition" min="0" required>
+                        <input type="number" class="form-control" id="plantExposition" min="0" placeholder="Ex : 6" required>
                     </div>
                     <div class="mb-3">
                         <label for="plantPrice" class="form-label">
                             Prix (DH)
                         </label>
-                        <input type="number" class="form-control" id="plantPrice" min="0" required>
+                        <input type="number" class="form-control" id="plantPrice" min="0" placeholder="Ex : 120" required>
                     </div>
                     <div class="mb-3">
                         <label for="plantQuantity" class="form-label">
                             Quantité
                         </label>
-                        <input type="number" class="form-control" id="plantQuantity" min="0" required>
+                        <input type="number" class="form-control" id="plantQuantity" min="0" placeholder="Ex : 15" required>
                     </div>
                     <div class="mb-3">
                         <label for="plantImage" class="form-label">
-                            Quantité
+                            Image de la plante
                         </label>
-                        <input id="plantImage">
+                        <input type="file" class="form-control" id="plantImage" accept="image/*">
                     </div>
                 </div>
                 <div class="modal-footer">
                     <button type="submit" class="btn btn-green" id="savePlantBtn">
-                        Enregistrer
+                        <i class="bi bi-check-circle me-2"></i>
+                        Enregistrer la plante
                     </button>
                 </div>
             </form>
         </div>
     </div>
 </div>
-<div class="toast-container position-fixed bottom-0 end-0 p-3">
-    <div id="appToast" class="toast" role="status">
-        <div class="toast-body d-flex justify-content-between">
-            <span id="toastMessage">Opération réussie</span>
-            <button type="button" class="btn-close" data-bs-dismiss="toast">
-            </button>
-        </div>
-    </div>
-</div>
 <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script type="module" src="main.js"></script>
 </body>
 </html>
