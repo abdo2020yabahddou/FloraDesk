@@ -1,17 +1,12 @@
-const plantGrid = document.getElementById("plantGrid")
-const plantModal = document.getElementById("plantModal")
-const addPlantTop = document.getElementById("addPlantTop")
-const closeBtn = document.getElementById("closeBtn")
+import {updateBtn1, updateCard} from "./update.js";
+import {savePlantBtn} from "./addCard.js";
 
-addPlantTop.addEventListener("click", () => {
-    plantModal.style.display = "flex"
-})
+export const plantGrid = document.getElementById("plantGrid")
+export const plantModal = document.getElementById("plantModal")
+export const plantModalTitle = document.getElementById("plantModalTitle")
+export const plantModalDesc = document.getElementById("plantModalDesc")
 
-closeBtn.addEventListener("click", () => {
-    plantModal.style.display = "none"
-})
-
-function creatCard(card) {
+export function creatCard(card) {
     const plantCard = document.createElement("div")
     plantCard.className = "card h-100 shadow-sm border-0";
 
@@ -27,17 +22,20 @@ function creatCard(card) {
     plantCategory.className = "mb-2";
     plantCategory.textContent = card.category
 
+    const plantExposition = document.createElement("h4")
+    plantExposition.className = "mb-3";
+    plantExposition.textContent = card.exposition
+
+    const plantPrice = document.createElement("h4")
+    plantPrice.className = "mb-2";
+    plantPrice.textContent = card.price + " DH"
+
     const plantQuantity = document.createElement("h4")
     plantQuantity.className = "mb-2";
     plantQuantity.textContent = card.quantity
 
-    const plantPrice = document.createElement("h4")
-    plantPrice.className = "mb-2";
-    plantPrice.textContent = card.price
-
-    const plantExposition = document.createElement("h4")
-    plantExposition.className = "mb-3";
-    plantExposition.textContent = card.exposition
+    const image = document.createElement("img")
+    image.textContent = card.image
 
     const deleteBtn = document.createElement("button")
     deleteBtn.className = "btn btn-outline-danger btn-sm flex-fill";
@@ -70,14 +68,19 @@ function creatCard(card) {
     updateBtn.textContent = "update"
 
     updateBtn.addEventListener("click", () => {
-        // plantModal.style.display="block"
+        savePlantBtn.style.display = "none"
+        updateBtn1.style.display = "block"
+        plantModalDesc.textContent = ""
+        plantModalTitle.textContent = "Update the card informations"
+        plantModal.style.display = "block"
+        updateCard(card)
     })
 
     const buttons = document.createElement("div")
     buttons.className = "d-flex gap-2 mt-3";
     buttons.append(deleteBtn, updateBtn)
 
-    plantCard.append(plantName, plantScientificName, plantCategory, plantQuantity, plantExposition, buttons)
+    plantCard.append(image, plantName, plantScientificName, plantCategory, plantExposition, plantPrice, plantQuantity, buttons)
     return plantCard;
 }
 

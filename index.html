@@ -156,12 +156,11 @@
             <form id="plantForm">
                 <div class="modal-header">
                     <div>
-                        <h5 class="modal-title" id="plantModalTitle">
-                            Ajouter une plante
-                        </h5>
-                        <small>Remplissez les informations de votre plante</small>
+                        <h5 class="modal-title" id="plantModalTitle"></h5>
+                        <small id="plantModalDesc"></small>
                     </div>
-                    <button type="button" id="closeBtn" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    <button type="button" id="closeBtn" class="btn-close" data-bs-dismiss="modal"
+                            aria-label="Close"></button>
                 </div>
                 <div class="modal-body">
                     <input type="hidden" id="plantId">
@@ -169,13 +168,15 @@
                         <label for="plantName" class="form-label">
                             Nom de la plante
                         </label>
-                        <input type="text" class="form-control" id="plantName" placeholder="Ex : Monstera Deliciosa" required>
+                        <input type="text" class="form-control" id="plantName" placeholder="Ex : Monstera Deliciosa"
+                               required>
                     </div>
                     <div class="mb-3">
                         <label for="plantScientifiqueName" class="form-label">
                             Nom scientifique
                         </label>
-                        <input type="text" class="form-control" id="plantScientifiqueName" placeholder="Ex : Monstera deliciosa" required>
+                        <input type="text" class="form-control" id="plantScientifiqueName"
+                               placeholder="Ex : Monstera deliciosa" required>
                     </div>
                     <div class="mb-3">
                         <label for="plantCategory" class="form-label">
@@ -183,49 +184,64 @@
                         </label>
                         <select class="form-select" id="plantCategory" required>
                             <option value="">Choisir une catégorie</option>
-                            <option value="Indoor">Indoor</option>
-                            <option value="Outdoor">Outdoor</option>
-                            <option value="Succulent">Succulent</option>
-                            <option value="Flowering">Flowering</option>
-                            <option value="Herb">Herb</option>
+                            <option value="Aromatique">Aromatique</option>
+                            <option value="Plante d'intérieur">Plante d'intérieur</option>
+                            <option value="Arbre fruitier">Arbre fruitier</option>
+                            <option value="Succulente">Succulente</option>
+                            <option value="Plante ornementale">Plante ornementale</option>
                         </select>
                     </div>
                     <div class="mb-3">
                         <label for="plantExposition" class="form-label">
                             Exposition
                         </label>
-                        <input type="number" class="form-control" id="plantExposition" min="0" placeholder="Ex : 6" required>
+                        <select class="form-select" id="plantExposition" required>
+                            <option value="">Choisir une catégorie</option>
+                            <option value="Mi-ombre">Mi-ombre</option>
+                            <option value="Plein soleil">Plein soleil</option>
+                        </select>
                     </div>
                     <div class="mb-3">
                         <label for="plantPrice" class="form-label">
                             Prix (DH)
                         </label>
-                        <input type="number" class="form-control" id="plantPrice" min="0" placeholder="Ex : 120" required>
+                        <input type="number" class="form-control" id="plantPrice" min="0" placeholder="Ex : 120"
+                               required>
                     </div>
                     <div class="mb-3">
                         <label for="plantQuantity" class="form-label">
                             Quantité
                         </label>
-                        <input type="number" class="form-control" id="plantQuantity" min="0" placeholder="Ex : 15" required>
+                        <input type="number" class="form-control" id="plantQuantity" min="0" placeholder="Ex : 15"
+                               required>
                     </div>
                     <div class="mb-3">
                         <label for="plantImage" class="form-label">
                             Image de la plante
                         </label>
-                        <input type="file" class="form-control" id="plantImage" accept="image/*">
+                        <input class="form-control" id="plantImage" accept="image/*">
                     </div>
                 </div>
                 <div class="modal-footer">
-                    <button type="submit" class="btn btn-green" id="savePlantBtn">
-                        <i class="bi bi-check-circle me-2"></i>
-                        Enregistrer la plante
+                    <button type="submit" class="btn btn-green" id="savePlantBtn" style="display: none">
+                        <i class="bi bi-check-circle me-2"> Create card</i>
+                    </button>
+                    <button type="button" class="btn btn-green" id="updateBtn" style="display: none">
+                        <i class="bi bi-check-circle me-2"> Update card</i>
                     </button>
                 </div>
             </form>
         </div>
     </div>
 </div>
+<div>
+    <p id="errorHandlerMsg" style="display: none"> Something went wrong</p>
+    <button id="refreshBtn" style="display: none"> Refresh</button>
+</div>
 <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 <script type="module" src="main.js"></script>
+<script type="module" src="addCard.js"></script>
+<script type="module" src="update.js"></script>
+<script type="module" src="ui.js"></script>
 </body>
 </html>
