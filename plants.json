@@ -122,15 +122,15 @@
       "image": "https://images.unsplash.com/photo-1600857544200-b2f666a9a2ec?auto=format&fit=crop&w=600&q=80"
     },
     {
-      "id": "plt-012",
-      "name": "Ciboulette Commune",
-      "scientificName": "Allium schoenoprasum",
-      "category": "Aromatique",
-      "exposition": "Plein soleil",
+      "id": "plt-025",
+      "name": "Monstera Deliciosa",
+      "scientificName": "Monstera deliciosa",
+      "category": "Plante d'intérieur",
+      "exposition": "Lumière indirecte",
       "watering": "Modéré",
-      "quantity": 4,
-      "price": 31,
-      "image": "https://images.unsplash.com/photo-1618164436241-4473940d1f5c?auto=format&fit=crop&w=600&q=80"
+      "quantity": 30,
+      "price": 69.5,
+      "image": "https://images.unsplash.com/photo-1545241047-6083a3684587?auto=format&fit=crop&w=600&q=80"
     }
   ]
 }
