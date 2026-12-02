@@ -1,57 +1,53 @@
-import {plants} from "./main.js";
-import {renderCards} from "./ui.js";
+import {plants} from "./data/api.js";
+import {renderCards} from "./displayCard.js";
 
 const searchInput = document.getElementById("searchInput")
 const categoryFilter = document.getElementById("categoryFilter")
 const sortFilter = document.getElementById("sortFilter")
 let search_input = ""
 
-async function search() {
-    const inputTrim = searchInput.trim()
+function search() {
+    const inputTrim = search_input.trim()
     const filterPlants = plants.filter(plant => {
         return plant.name.toLowerCase().includes(inputTrim) || plant.scientificName.toLowerCase().includes(inputTrim)
     })
-    await renderCards(filterPlants)
+    renderCards(filterPlants)
 }
 
-async function filterByCategory() {
+function filterByCategory() {
     const filterPlants = plants.filter(plant => {
         return categoryFilter.value === "all" || plant.category === categoryFilter.value
     })
-    await renderCards(filterPlants)
+    renderCards(filterPlants)
 }
 
-async function sortByAttribute() {
+function sortByAttribute() {
     const filterPlants = [...plants];
 
     if (sortFilter.value === "quantity") {
         filterPlants.sort((a, b) => a.quantity - b.quantity);
-    }
-    else if (sortFilter.value === "price-asc") {
+    } else if (sortFilter.value === "price-asc") {
         filterPlants.sort((a, b) => a.price - b.price);
-    }
-    else if (sortFilter.value === "price-desc") {
+    } else if (sortFilter.value === "price-desc") {
         filterPlants.sort((a, b) => b.price - a.price);
-    }
-    else if (sortFilter.value === "name-asc") {
+    } else if (sortFilter.value === "name-asc") {
         filterPlants.sort((a, b) => a.name.localeCompare(b.name));
-    }
-    else if (sortFilter.value === "name-desc") {
+    } else if (sortFilter.value === "name-desc") {
         filterPlants.sort((a, b) => b.name.localeCompare(a.name));
     }
 
-    await renderCards(filterPlants);
+    renderCards(filterPlants);
 }
 
-searchInput.addEventListener("input", async (event) => {
+searchInput.addEventListener("input", (event) => {
     search_input = event.target.value.toLowerCase();
-    await search()
+    search()
 })
 
-categoryFilter.addEventListener("change", async () => {
-    await filterByCategory()
+categoryFilter.addEventListener("change", () => {
+    filterByCategory()
 })
 
-sortFilter.addEventListener("change", async () => {
-    await sortByAttribute()
+sortFilter.addEventListener("change", () => {
+    sortByAttribute()
 })

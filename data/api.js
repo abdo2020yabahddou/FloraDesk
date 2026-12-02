@@ -1,5 +1,5 @@
 import axios from "axios";
-import {renderCards} from "./ui.js";
+import {renderCards} from "../displayCard.js";
 
 const errorHandlerMsg = document.getElementById("errorHandlerMsg")
 const refreshBtn = document.getElementById("refreshBtn")
@@ -10,7 +10,7 @@ export async function getData() {
     try {
         const response = await axios.get(url)
         plants = response.data.plants
-        await renderCards(plants)
+         renderCards(plants)
     } catch (e) {
         errorHandler(e)
     }

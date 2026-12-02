@@ -208,6 +208,13 @@ section {
     color: #286744;
 }
 
+.card-img-top{
+    display: block;
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    object-position: center;
+}
 .card-actions {
     display: flex;
     gap: 8px;

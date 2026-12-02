@@ -1,4 +1,4 @@
-import {creatCard, plantGrid, plantModal, plantModalDesc, plantModalTitle} from "./ui.js";
+import {creatCard, plantGrid, plantModal, plantModalDesc, plantModalTitle} from "./displayCard.js";
 import {updateBtn1} from "./update.js";
 
 const addPlantTop = document.getElementById("addPlantTop")

@@ -8,8 +8,8 @@ import {
     plantQuantity,
     plantScientifiqueName, validateFields
 } from "./addCard.js";
-import {plants} from "./main.js";
-import {renderCards} from "./ui.js";
+import {plants} from "./data/api.js";
+import {renderCards} from "./displayCard.js";
 
 export const updateBtn1 = document.getElementById("updateBtn")
 
@@ -39,7 +39,7 @@ function updateFunc(id, card) {
     return true;
 }
 
-updateBtn1.addEventListener("click", async () => {
+updateBtn1.addEventListener("click",  () => {
     if (validateFields() === false) {
         return false;
     } else {
@@ -63,7 +63,7 @@ updateBtn1.addEventListener("click", async () => {
             text: "Your card has been edited.",
             icon: "success"
         });
-        await renderCards(plants);
+         renderCards(plants);
         emptyFields()
         hideModal()
     }

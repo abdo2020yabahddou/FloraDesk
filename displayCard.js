@@ -35,7 +35,9 @@ export function creatCard(card) {
     plantQuantity.textContent = card.quantity
 
     const image = document.createElement("img")
-    image.textContent = card.image
+    image.src = card.image
+    image.classList.add("card-img-top");
+    image.alt = card.name || "Card image"
 
     const deleteBtn = document.createElement("button")
     deleteBtn.className = "btn btn-outline-danger btn-sm flex-fill";
@@ -84,7 +86,7 @@ export function creatCard(card) {
     return plantCard;
 }
 
-export async function renderCards(plants) {
+export function renderCards(plants) {
     plantGrid.innerHTML = ""
     plants.forEach(plantCard => {
         const card = creatCard(plantCard)

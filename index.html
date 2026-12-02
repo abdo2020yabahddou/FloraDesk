@@ -79,27 +79,21 @@
             <div class="col-md-6 col-lg-3">
                 <div class="stat-card">
                     <p>Références en stock</p>
-                    <h3>12</h3>
+                    <h3 id="itemsInStock"></h3>
                 </div>
             </div>
             <div class="col-md-6 col-lg-3">
                 <div class="stat-card">
                     <p>Unités en stock</p>
-                    <h3 id="totalPlants">168</h3>
+                    <h3 id="totalPlants"></h3>
                 </div>
             </div>
             <div class="col-md-6 col-lg-3">
                 <div class="stat-card">
                     <p>Valeur de l'inventaire</p>
                     <h3>
-                        <span id="inventoryValue">15 425</span> DH
+                        <span id="priceTotal"> </span>
                     </h3>
-                </div>
-            </div>
-            <div class="col-md-6 col-lg-3">
-                <div class="stat-card">
-                    <p>En stock critique (≤ 5)</p>
-                    <h3 class="critical-number" id="attentionCount">4</h3>
                 </div>
             </div>
         </div>
@@ -241,10 +235,11 @@
     <button id="refreshBtn" style="display: none"> Refresh</button>
 </div>
 <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-<script type="module" src="main.js"></script>
+<script type="module" src="data/api.js"></script>
 <script type="module" src="addCard.js"></script>
 <script type="module" src="update.js"></script>
-<script type="module" src="ui.js"></script>
+<script type="module" src="displayCard.js"></script>
 <script type="module" src="filter.js"></script>
+<script type="module" src="board.js"></script>
 </body>
 </html>
