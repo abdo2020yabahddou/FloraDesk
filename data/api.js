@@ -5,12 +5,13 @@ const errorHandlerMsg = document.getElementById("errorHandlerMsg")
 const refreshBtn = document.getElementById("refreshBtn")
 
 export let plants = []
+const PLANTS_API_URL = "plants.json"
+
 export async function getData() {
-    const url = "plants.json"
     try {
-        const response = await axios.get(url)
+        const response = await axios.get(PLANTS_API_URL)
         plants = response.data.plants
-         renderCards(plants)
+        renderCards(plants)
     } catch (e) {
         errorHandler(e)
     }

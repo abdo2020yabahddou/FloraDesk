@@ -1,5 +1,5 @@
 import {updateBtn1, updateCard} from "./update.js";
-import {savePlantBtn} from "./addCard.js";
+import {plantName, savePlantBtn} from "./addCard.js";
 
 export const plantGrid = document.getElementById("plantGrid")
 export const plantModal = document.getElementById("plantModal")
@@ -39,12 +39,18 @@ export function creatCard(card) {
     image.classList.add("card-img-top");
     image.alt = card.name || "Card image"
 
+    const stockCritique = document.createElement("span");
+    if (card.quantity <= 5) {
+        stockCritique.className = "badge bg-danger-subtle text-danger";
+        stockCritique.textContent = "Stock critique"
+    }
+
     const deleteBtn = document.createElement("button")
     deleteBtn.className = "btn btn-outline-danger btn-sm flex-fill";
     deleteBtn.textContent = "delete"
 
-    deleteBtn.addEventListener("click", () => {
-        Swal.fire({
+    deleteBtn.addEventListener("click", async () => {
+        const result = await Swal.fire({
             title: "Are you sure?",
             text: "You won't be able to revert this!",
             icon: "warning",
@@ -53,16 +59,15 @@ export function creatCard(card) {
             cancelButtonColor: "#3085d6",
             confirmButtonText: "Yes, delete it!",
             cancelButtonText: "No, cancel"
-        }).then((result) => {
-            if (result.isConfirmed) {
-                plantCard.remove()
-                Swal.fire({
-                    title: "Deleted!",
-                    text: "Your item has been deleted.",
-                    icon: "success"
-                });
-            }
-        });
+        })
+        if (result.isConfirmed) {
+            plantCard.remove()
+            Swal.fire({
+                title: "Deleted!",
+                text: "Your item has been deleted.",
+                icon: "success"
+            });
+        }
     })
 
     const updateBtn = document.createElement("button")
@@ -82,7 +87,7 @@ export function creatCard(card) {
     buttons.className = "d-flex gap-2 mt-3";
     buttons.append(deleteBtn, updateBtn)
 
-    plantCard.append(image, plantName, plantScientificName, plantCategory, plantExposition, plantPrice, plantQuantity, buttons)
+    plantCard.append(stockCritique, image, plantName, plantScientificName, plantCategory, plantExposition, plantPrice, plantQuantity, buttons)
     return plantCard;
 }
 

@@ -28,6 +28,10 @@ addPlantTop.addEventListener("click", () => {
     savePlantBtn.style.display = "block"
     plantModalDesc.textContent = "Fill in your plant's information"
     plantModalTitle.textContent = "Add a plant"
+    plantScientifiqueName.disabled = false
+    plantName.disabled = false
+    plantExposition.disabled = false
+    plantImage.disabled = false
     plantModal.style.display = "flex"
 })
 

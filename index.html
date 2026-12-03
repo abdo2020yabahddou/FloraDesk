@@ -19,17 +19,12 @@
             <div class="city-form">
                 <label for="cityInput">Ville</label>
                 <div class="d-flex gap-2">
-                    <input type="text" class="form-control" id="cityInput" list="cities"
-                           placeholder="Choisissez une ville">
-                    <datalist id="cities">
-                        <option value="Berkane">
-                        <option value="Youssoufia">
-                        <option value="Casablanca">
-                        <option value="Rabat">
-                        <option value="Marrakech">
-                        <option value="Tanger">
-                        <option value="Agadir">
-                    </datalist>
+                    <div class="position-relative flex-grow-1">
+                        <input type="text" class="form-control" id="cityInput" placeholder="Choisissez une ville"
+                               autocomplete="off">
+                        <ul id="citySuggestions" class="list-group position-absolute w-100"
+                            style="z-index: 1000; display: none;"></ul>
+                    </div>
                     <button class="btn btn-green" id="showWeather">
                         Afficher
                     </button>
@@ -38,39 +33,37 @@
             </div>
         </div>
         <div class="weather-content">
-            <h5 id="weatherCity">Berkane, Oriental, Maroc</h5>
+            <h5 id="weatherCity"></h5>
             <p id="weatherDescription">
-                Partiellement nuageux · relevé de 09:15
+                Relevé de <span id="weatherTime"> </span>
             </p>
             <div class="row g-3">
                 <div class="col-md-3">
                     <div class="weather-stat">
                         <p>Température</p>
-                        <h4>14.2 °C</h4>
+                        <h4 id="temperatureValue"></h4>
                     </div>
                 </div>
-
                 <div class="col-md-3">
                     <div class="weather-stat">
                         <p>Vent</p>
-                        <h4>1.6 km/h</h4>
+                        <h4 id="windValue"></h4>
                     </div>
                 </div>
-
                 <div class="col-md-3">
                     <div class="weather-stat">
                         <p>Précipitations</p>
-                        <h4>0 mm</h4>
+                        <h4 id="rainfallValue"></h4>
                     </div>
                 </div>
-
                 <div class="col-md-3">
                     <div class="weather-stat">
                         <p>Risque de pluie</p>
-                        <h4>3 %</h4>
+                        <h4 id="rainRiskValue"></h4>
                     </div>
                 </div>
             </div>
+            <div id="maintenanceAdvice"> Conseil d'entretien:</div>
         </div>
     </section>
     <section id="dashboard">
@@ -96,6 +89,12 @@
                     </h3>
                 </div>
             </div>
+            <div class="col-md-6 col-lg-3">
+                <div class="stat-card">
+                    <p>En stock critique (≤ 5)</p>
+                    <h3 id="criticalStock"></h3>
+                </div>
+            </div>
         </div>
     </section>
     <section id="inventory" class="inventory-section">
@@ -109,7 +108,6 @@
                     + Ajouter une plante
                 </button>
             </div>
-
         </div>
         <div class="row g-3 filter-section">
             <div class="col-md-6">
@@ -236,6 +234,7 @@
 </div>
 <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 <script type="module" src="data/api.js"></script>
+<script type="module" src="data/weatherApi.js"></script>
 <script type="module" src="addCard.js"></script>
 <script type="module" src="update.js"></script>
 <script type="module" src="displayCard.js"></script>

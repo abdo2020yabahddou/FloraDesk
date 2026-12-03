@@ -16,12 +16,16 @@ export const updateBtn1 = document.getElementById("updateBtn")
 export function updateCard(card) {
     plantId.value = card.id
     plantName.value = card.name
+    plantName.disabled = true
     plantScientifiqueName.value = card.scientificName
+    plantScientifiqueName.disabled = true
     plantCategory.value = card.category
     plantExposition.value = card.exposition
+    plantExposition.disabled = true
     plantPrice.value = card.price
     plantQuantity.value = card.quantity
     plantImage.value = card.image
+    plantImage.disabled = true
 }
 
 function updateFunc(id, card) {
@@ -39,7 +43,7 @@ function updateFunc(id, card) {
     return true;
 }
 
-updateBtn1.addEventListener("click",  () => {
+updateBtn1.addEventListener("click", () => {
     if (validateFields() === false) {
         return false;
     } else {
@@ -56,14 +60,14 @@ updateBtn1.addEventListener("click",  () => {
 
         const updated = updateFunc(newPlantCard.id, newPlantCard);
         if (!updated) {
-            return;
+            return false;
         }
         Swal.fire({
             title: "Edited!",
             text: "Your card has been edited.",
             icon: "success"
         });
-         renderCards(plants);
+        renderCards(plants);
         emptyFields()
         hideModal()
     }
